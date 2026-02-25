@@ -1,0 +1,11 @@
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\bin\Debug\net8.0\ABC.Employees.Domain.deps.json
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\bin\Debug\net8.0\ABC.Employees.Domain.dll
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\bin\Debug\net8.0\ABC.Employees.Domain.pdb
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\ABC.Employees.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\ABC.Employees.Domain.AssemblyInfoInputs.cache
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\ABC.Employees.Domain.AssemblyInfo.cs
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\ABC.Employees.Domain.csproj.CoreCompileInputs.cache
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\ABC.Employees.Domain.dll
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\refint\ABC.Employees.Domain.dll
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\ABC.Employees.Domain.pdb
+C:\Users\a2019\OneDrive\Desktop\Documentos\Trabajo\Pruebas tecnicas\PruebaTecnica\Backend\ABC.Employees.Domain\obj\Debug\net8.0\ref\ABC.Employees.Domain.dll

@@ -1,0 +1,134 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1 class="page-title">Panel Principal</h1>
+    <div class="header-actions">
+      <div class="user-badge">
+        <span class="user-name">{{ nombreUsuario }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats Grid -->
+  <section class="stats-section">
+    <!-- Total Empleados -->
+    <div class="stat-card blue">
+      <div class="stat-content">
+        <div class="stat-info">
+          <div class="stat-label">Total Empleados</div>
+          <div class="stat-value">{{ estadisticas.totalEmpleados }}</div>
+          <div class="stat-detail">{{ estadisticas.empleadosActivos }} activos</div>
+        </div>
+        <div class="stat-icon blue-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Departamentos -->
+    <div class="stat-card green">
+      <div class="stat-content">
+        <div class="stat-info">
+          <div class="stat-label">Departamentos</div>
+          <div class="stat-value">{{ estadisticas.departamentos }}</div>
+          <div class="stat-detail">Todos activos</div>
+        </div>
+        <div class="stat-icon green-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <path d="M3 9h18"></path>
+            <path d="M9 21V9"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Planilla Mensual -->
+    <div class="stat-card teal">
+      <div class="stat-content">
+        <div class="stat-info">
+          <div class="stat-label">Planilla Mensual</div>
+          <div class="stat-value">S/ {{ estadisticas.planillaMensual.toLocaleString('es-PE') }}</div>
+          <div class="stat-detail">{{ estadisticas.totalEmpleados }} empleados</div>
+        </div>
+        <div class="stat-icon teal-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promedio Evaluación -->
+    <div class="stat-card orange">
+      <div class="stat-content">
+        <div class="stat-info">
+          <div class="stat-label">Promedio<br>Evaluación</div>
+          <div class="stat-value">{{ estadisticas.promedioEvaluacion }}</div>
+          <div class="stat-detail">{{ estadisticas.totalEvaluaciones }} evaluaciones</div>
+        </div>
+        <div class="stat-icon orange-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11H3v2h6m-6 4h6v2H3m10 0h6v-2h-6m6-4h-6V9h6m-6-4V3h6v2"></path>
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <div class="main-content-grid">
+    <!-- Empleados Recientes -->
+    <section class="content-card empleados-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Empleados Recientes</h2>
+          <p class="card-subtitle">Últimos empleados registrados en el sistema</p>
+        </div>
+        <a href="#" class="link-ver-todos">Ver todos</a>
+      </div>
+
+      <div class="empleados-list">
+        <div class="empleado-item" *ngFor="let empleado of empleadosRecientes">
+          <div class="empleado-avatar">{{ obtenerIniciales(empleado.nombreCompleto) }}</div>
+          <div class="empleado-info">
+            <div class="empleado-nombre">{{ empleado.nombreCompleto }}</div>
+            <div class="empleado-cargo">{{ empleado.nombreCargo }} - {{ empleado.nombreDepartamento }}</div>
+          </div>
+          <span class="empleado-estado" [ngClass]="empleado.estado ? 'estado-activo' : 'estado-inactivo'">
+            {{ empleado.estado ? 'Activo' : 'Inactivo' }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empleados por Departamento -->
+    <section class="content-card departamentos-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Empleados por Departamento</h2>
+          <p class="card-subtitle">Distribución actual del personal</p>
+        </div>
+      </div>
+
+      <div class="departamentos-list">
+        <div class="departamento-item" *ngFor="let dept of departamentosStats">
+          <div class="departamento-info">
+            <span class="departamento-nombre">{{ dept.nombre }}</span>
+            <span class="departamento-cantidad">{{ dept.cantidad }}</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="getProgressWidth(dept.cantidad)"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

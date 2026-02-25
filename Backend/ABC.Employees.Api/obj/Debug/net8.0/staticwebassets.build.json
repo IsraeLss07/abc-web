@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "iF/dbjRARuf5QJKsXKpaZ/BIi5r/E3aTCXCz4vHdgK4=",
+  "Source": "ABC.Employees.Api",
+  "BasePath": "_content/ABC.Employees.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

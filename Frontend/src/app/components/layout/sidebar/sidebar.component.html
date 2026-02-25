@@ -1,0 +1,100 @@
+<aside class="sidebar">
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-icon">ABC</div>
+    <div class="logo-text-container">
+      <div class="logo-title">ABC S.A.C</div>
+      <div class="logo-subtitle">Control de Personal</div>
+    </div>
+  </div>
+
+  <!-- Menú de navegación -->
+  <nav class="nav-menu">
+    <!-- Sección GENERAL -->
+    <div class="menu-section-title">GENERAL</div>
+    <a 
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      class="nav-item"
+      (click)="onMenuItemClick('/dashboard'); $event.preventDefault();"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Panel Principal</span>
+    </a>
+
+    <!-- Sección GESTION -->
+    <div class="menu-section-title">GESTIÓN</div>
+    <a
+      routerLink="/empleados"
+      routerLinkActive="active"
+      class="nav-item"
+      (click)="onMenuItemClick('/empleados'); $event.preventDefault();"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <span>Empleados</span>
+    </a>
+    <a class="nav-item disabled">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <path d="M3 9h18"></path>
+        <path d="M9 21V9"></path>
+      </svg>
+      <span>Departamentos</span>
+    </a>
+    <a class="nav-item disabled">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+      </svg>
+      <span>Cargos</span>
+    </a>
+    <a class="nav-item disabled">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      <span>AFP</span>
+    </a>
+
+    <!-- Sección REGISTROS -->
+    <div class="menu-section-title">REGISTROS</div>
+    <a class="nav-item disabled">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="9" y1="15" x2="15" y2="15"></line>
+      </svg>
+      <span>Evaluaciones</span>
+    </a>
+    <a class="nav-item disabled">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      <span>Historial Laboral</span>
+    </a>
+  </nav>
+
+  <!-- Usuario -->
+  <div class="user-info user-menu-container" (click)="toggleMenu()" tabindex="0" (blur)="closeMenu()">
+    <div class="user-avatar">
+      {{ usuario.iniciales }}
+    </div>
+    <div class="user-details">
+      <span class="user-name">{{ usuario.nombre }}</span>
+      <span class="user-role">{{ usuario.rol }}</span>
+    </div>
+    <div class="user-menu" *ngIf="menuOpen">
+      <div class="user-menu-item logout" (click)="logout($event)"><span>⎋</span> Cerrar Sesión</div>
+    </div>
+  </div>
+</aside>

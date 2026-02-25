@@ -1,0 +1,721 @@
+<div class="empleados-container">
+  <!-- Header -->
+  <header class="empleados-header">
+    <h1 class="page-title">Gestion de Empleados</h1>
+    <div class="header-actions">
+      <div class="user-badge">
+        <span class="user-name">{{ rolUsuario }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats Cards -->
+  <section class="stats-section">
+    <!-- Total Empleados -->
+    <div class="stat-card blue">
+      <div class="stat-icon-container blue-bg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-label">Total Empleados</div>
+        <div class="stat-value">{{ estadisticas.totalEmpleados }}</div>
+      </div>
+    </div>
+
+    <!-- Activos -->
+    <div class="stat-card green">
+      <div class="stat-icon-container green-bg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-label">Activos</div>
+        <div class="stat-value">{{ estadisticas.empleadosActivos }}</div>
+      </div>
+    </div>
+
+    <!-- Inactivos -->
+    <div class="stat-card red">
+      <div class="stat-icon-container red-bg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <div class="stat-label">Inactivos</div>
+        <div class="stat-value">{{ empleadosInactivos }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listado Section -->
+  <section class="listado-section">
+    <div class="listado-header">
+      <h2 class="listado-title">Listado de Empleados</h2>
+      <button class="btn-nuevo-empleado" (click)="abrirModalNuevoEmpleado()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Nuevo Empleado
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <!-- Search -->
+      <div class="search-box">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input 
+          type="text" 
+          placeholder="Buscar por nombre o DNI..."
+          [(ngModel)]="busqueda"
+          (ngModelChange)="onBusquedaChange()"
+        />
+      </div>
+
+      <!-- Filters -->
+      <div class="select-filters">
+        <div class="filter-group">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <select [(ngModel)]="filtroDepartamento" (ngModelChange)="onFiltroDepartamentoChange()">
+            <option value="Todos">Todos los Dptos.</option>
+            <option *ngFor="let dept of departamentos" [value]="dept.nombre">{{ dept.nombre }}</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <select [(ngModel)]="filtroEstado" (ngModelChange)="onFiltroEstadoChange()">
+            <option value="Todos">Todos</option>
+            <option value="Activo">Activos</option>
+            <option value="Inactivo">Inactivos</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <table class="empleados-table">
+        <thead>
+          <tr>
+            <th>DNI</th>
+            <th>Empleado</th>
+            <th>Departamento</th>
+            <th>Cargo</th>
+            <th>AFP</th>
+            <th>Sueldo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let empleado of empleadosFiltrados">
+            <td class="dni-column">{{ empleado.dni }}</td>
+            <td class="empleado-column">
+              <div class="empleado-info">
+                <div class="empleado-avatar">{{ obtenerIniciales(empleado.nombreCompleto) }}</div>
+                <span class="empleado-nombre">{{ empleado.nombreCompleto }}</span>
+              </div>
+            </td>
+            <td>{{ empleado.nombreDepartamento }}</td>
+            <td>{{ empleado.nombreCargo }}</td>
+            <td>{{ empleado.nombreAFP }}</td>
+            <td class="sueldo-column">S/ {{ empleado.sueldo.toLocaleString('es-PE', {minimumFractionDigits: 2}) }}</td>
+            <td>
+              <span class="badge-estado" [ngClass]="empleado.estado ? 'badge-activo' : 'badge-inactivo'">
+                {{ empleado.estado ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="acciones-column">
+              <button class="btn-action btn-view" (click)="verEmpleado(empleado)" title="Ver">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              <button class="btn-action btn-edit" (click)="editarEmpleado(empleado)" title="Editar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+              </button>
+              <button class="btn-action btn-delete" (click)="eliminarEmpleado(empleado)" title="Eliminar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <p class="showing-text">Mostrando {{ empleadosFiltrados.length }} de {{ totalCount }} empleados</p>
+      
+      <!-- Controles de Paginación -->
+      <div class="pagination-controls" *ngIf="totalPages > 1">
+        <button 
+          class="btn-pagination" 
+          (click)="cambiarPagina(pageNumber - 1)" 
+          [disabled]="!hasPreviousPage"
+        >
+          ← Anterior
+        </button>
+        
+        <span class="pagination-info">
+          Página {{ pageNumber }} de {{ totalPages }}
+        </span>
+        
+        <button 
+          class="btn-pagination" 
+          (click)="cambiarPagina(pageNumber + 1)" 
+          [disabled]="!hasNextPage"
+        >
+          Siguiente →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Nuevo Empleado -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="cerrarModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <!-- Header -->
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Registrar Nuevo Empleado</h2>
+          <p class="modal-subtitle">Complete los datos para registrar un nuevo empleado</p>
+        </div>
+        <button class="modal-close-btn" (click)="cerrarModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="errorModal">
+        {{ errorModal }}
+      </div>
+
+      <!-- Form -->
+      <form class="modal-form" (ngSubmit)="registrarEmpleado()">
+        <div class="form-grid">
+          <!-- DNI -->
+          <div class="form-group">
+            <label for="dni">DNI *</label>
+            <input 
+              type="text" 
+              id="dni" 
+              [(ngModel)]="nuevoEmpleado.dni" 
+              name="dni"
+              placeholder="Ej: 72345678"
+              maxlength="8"
+              required
+            />
+          </div>
+
+          <!-- Nombres -->
+          <div class="form-group">
+            <label for="nombres">Nombres *</label>
+            <input 
+              type="text" 
+              id="nombres" 
+              [(ngModel)]="nuevoEmpleado.nombres" 
+              name="nombres"
+              placeholder="Ej: Juan Carlos"
+              required
+            />
+          </div>
+
+          <!-- Apellidos -->
+          <div class="form-group">
+            <label for="apellidos">Apellidos *</label>
+            <input 
+              type="text" 
+              id="apellidos" 
+              [(ngModel)]="nuevoEmpleado.apellidos" 
+              name="apellidos"
+              placeholder="Ej: García López"
+              required
+            />
+          </div>
+
+          <!-- Fecha de Nacimiento -->
+          <div class="form-group">
+            <label for="fechaNacimiento">Fecha de Nacimiento *</label>
+            <input 
+              type="date" 
+              id="fechaNacimiento" 
+              [(ngModel)]="nuevoEmpleado.fechaNacimiento" 
+              name="fechaNacimiento"
+              required
+            />
+          </div>
+
+          <!-- Fecha de Ingreso -->
+          <div class="form-group">
+            <label for="fechaIngreso">Fecha de Ingreso *</label>
+            <input 
+              type="date" 
+              id="fechaIngreso" 
+              [(ngModel)]="nuevoEmpleado.fechaIngreso" 
+              name="fechaIngreso"
+              required
+            />
+          </div>
+
+          <!-- Sueldo -->
+          <div class="form-group">
+            <label for="sueldo">Sueldo S/ *</label>
+            <input 
+              type="number" 
+              id="sueldo" 
+              [(ngModel)]="nuevoEmpleado.sueldo" 
+              name="sueldo"
+              placeholder="Ej: 5000.00"
+              step="0.01"
+              min="0"
+              required
+            />
+          </div>
+
+          <!-- Departamento -->
+          <div class="form-group">
+            <label for="departamento">Departamento *</label>
+            <select 
+              id="departamento" 
+              [(ngModel)]="nuevoEmpleado.nombreDepartamento" 
+              name="departamento"
+              required
+            >
+              <option value="">Seleccione...</option>
+              <option *ngFor="let dept of departamentos" [value]="dept.nombre">{{ dept.nombre }}</option>
+            </select>
+          </div>
+
+          <!-- Cargo -->
+          <div class="form-group">
+            <label for="cargo">Cargo *</label>
+            <select 
+              id="cargo" 
+              [(ngModel)]="nuevoEmpleado.nombreCargo" 
+              name="cargo"
+              required
+            >
+              <option value="">Seleccione...</option>
+              <option *ngFor="let cargo of cargos" [value]="cargo.nombre">{{ cargo.nombre }}</option>
+            </select>
+          </div>
+
+          <!-- AFP -->
+          <div class="form-group full-width">
+            <label for="afp">AFP *</label>
+            <select 
+              id="afp" 
+              [(ngModel)]="nuevoEmpleado.nombreAFP" 
+              name="afp"
+              required
+            >
+              <option value="">Seleccione...</option>
+              <option *ngFor="let afp of afps" [value]="afp.nombre">{{ afp.nombre }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()" [disabled]="guardando">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-registrar" [disabled]="guardando">
+            <span *ngIf="!guardando">Registrar Empleado</span>
+            <span *ngIf="guardando">Guardando...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Editar Empleado -->
+  <div class="modal-overlay" *ngIf="showModalEditar" (click)="cerrarModalEditar()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <!-- Header -->
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Editar Empleado</h2>
+          <p class="modal-subtitle">Modifique los datos del empleado</p>
+        </div>
+        <button class="modal-close-btn" (click)="cerrarModalEditar()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-banner" *ngIf="errorModalEditar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        {{ errorModalEditar }}
+      </div>
+
+      <!-- Form -->
+      <form class="modal-form" (ngSubmit)="actualizarEmpleado()">
+        <div class="form-grid">
+          <!-- DNI -->
+          <div class="form-group">
+            <label for="edit-dni">DNI *</label>
+            <input 
+              type="text" 
+              id="edit-dni" 
+              [(ngModel)]="empleadoEditar.dni" 
+              name="dni"
+              placeholder="12345678"
+              maxlength="8"
+              required
+            />
+          </div>
+
+          <!-- Nombres -->
+          <div class="form-group">
+            <label for="edit-nombres">Nombres *</label>
+            <input 
+              type="text" 
+              id="edit-nombres" 
+              [(ngModel)]="empleadoEditar.nombres" 
+              name="nombres"
+              placeholder="Carlos Alberto"
+              required
+            />
+          </div>
+
+          <!-- Apellidos -->
+          <div class="form-group full-width">
+            <label for="edit-apellidos">Apellidos *</label>
+            <input 
+              type="text" 
+              id="edit-apellidos" 
+              [(ngModel)]="empleadoEditar.apellidos" 
+              name="apellidos"
+              placeholder="Mendoza Rios"
+              required
+            />
+          </div>
+
+          <!-- Fecha Nacimiento -->
+          <div class="form-group">
+            <label for="edit-fechaNacimiento">Fecha de Nacimiento</label>
+            <input 
+              type="date" 
+              id="edit-fechaNacimiento" 
+              [(ngModel)]="empleadoEditar.fechaNacimiento" 
+              name="fechaNacimiento"
+            />
+          </div>
+
+          <!-- Fecha Ingreso -->
+          <div class="form-group">
+            <label for="edit-fechaIngreso">Fecha de Ingreso</label>
+            <input 
+              type="date" 
+              id="edit-fechaIngreso" 
+              [(ngModel)]="empleadoEditar.fechaIngreso" 
+              name="fechaIngreso"
+            />
+          </div>
+
+          <!-- Sueldo -->
+          <div class="form-group full-width">
+            <label for="edit-sueldo">Sueldo (S/) *</label>
+            <input 
+              type="number" 
+              id="edit-sueldo" 
+              [(ngModel)]="empleadoEditar.sueldo" 
+              name="sueldo"
+              placeholder="3500.00"
+              step="0.01"
+              min="0"
+              required
+            />
+          </div>
+
+          <!-- Departamento -->
+          <div class="form-group">
+            <label for="edit-departamento">Departamento *</label>
+            <select 
+              id="edit-departamento" 
+              [(ngModel)]="empleadoEditar.nombreDepartamento" 
+              name="departamento"
+              required
+            >
+              <option value="">Seleccione...</option>
+              <option *ngFor="let dept of departamentos" [value]="dept.nombre">{{ dept.nombre }}</option>
+            </select>
+          </div>
+
+          <!-- Cargo -->
+          <div class="form-group">
+            <label for="edit-cargo">Cargo *</label>
+            <select 
+              id="edit-cargo" 
+              [(ngModel)]="empleadoEditar.nombreCargo" 
+              name="cargo"
+              required
+            >
+              <option value="">Seleccione...</option>
+              <option *ngFor="let cargo of cargos" [value]="cargo.nombre">{{ cargo.nombre }}</option>
+            </select>
+          </div>
+
+          <!-- AFP -->
+          <div class="form-group full-width">
+            <label for="edit-afp">AFP *</label>
+            <select 
+              id="edit-afp" 
+              [(ngModel)]="empleadoEditar.nombreAFP" 
+              name="afp"
+              required
+            >
+              <option value="">Seleccione...</option>
+              <option *ngFor="let afp of afps" [value]="afp.nombre">{{ afp.nombre }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrarModalEditar()" [disabled]="editando">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-registrar" [disabled]="editando">
+            <span *ngIf="!editando">Guardar Cambios</span>
+            <span *ngIf="editando">Guardando...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalle Empleado -->
+  <div class="modal-overlay" *ngIf="showModalDetalle" (click)="cerrarModalDetalle()">
+    <div class="modal-detalle-container" (click)="$event.stopPropagation()">
+      <!-- Header -->
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Detalle del Empleado</h2>
+          <p class="modal-subtitle">Información completa del empleado</p>
+        </div>
+        <button class="modal-close-btn" (click)="cerrarModalDetalle()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Contenido del Detalle -->
+      <div class="modal-detalle-body" *ngIf="empleadoSeleccionado">
+        <div class="detalle-grid">
+          <!-- DNI -->
+          <div class="detalle-field">
+            <label class="detalle-label">DNI</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.dni }}</p>
+          </div>
+
+          <!-- Estado -->
+          <div class="detalle-field">
+            <label class="detalle-label">Estado</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.estado ? 'Activo' : 'Inactivo' }}</p>
+          </div>
+
+          <!-- Nombres -->
+          <div class="detalle-field">
+            <label class="detalle-label">Nombres</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.nombres }}</p>
+          </div>
+
+          <!-- Apellidos -->
+          <div class="detalle-field">
+            <label class="detalle-label">Apellidos</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.apellidos }}</p>
+          </div>
+
+          <!-- Nombre Completo -->
+          <div class="detalle-field" style="grid-column: span 2;">
+            <label class="detalle-label">Nombre Completo</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.nombreCompleto }}</p>
+          </div>
+
+          <!-- Departamento -->
+          <div class="detalle-field">
+            <label class="detalle-label">Departamento</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.nombreDepartamento }}</p>
+          </div>
+
+          <!-- Cargo -->
+          <div class="detalle-field">
+            <label class="detalle-label">Cargo</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.nombreCargo }}</p>
+          </div>
+
+          <!-- AFP -->
+          <div class="detalle-field">
+            <label class="detalle-label">AFP</label>
+            <p class="detalle-value">{{ empleadoSeleccionado.nombreAFP }}</p>
+          </div>
+
+          <!-- Sueldo -->
+          <div class="detalle-field">
+            <label class="detalle-label">Sueldo</label>
+            <p class="detalle-value">S/ {{ empleadoSeleccionado.sueldo.toLocaleString('es-PE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Éxito -->
+  <div class="modal-overlay" *ngIf="showModalExito" (click)="cerrarModalExito()">
+    <div class="modal-exito-container" (click)="$event.stopPropagation()">
+      <div class="modal-exito-content">
+        <!-- Ícono de éxito -->
+        <div class="modal-exito-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        
+        <!-- Mensaje -->
+        <h2 class="modal-exito-title">¡Empleado Creado Exitosamente!</h2>
+        <p class="modal-exito-message">El empleado ha sido registrado correctamente en el sistema.</p>
+        
+        <!-- Botón -->
+        <button class="btn-exito-aceptar" (click)="cerrarModalExito()">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Eliminar Éxito -->
+  <div class="modal-overlay" *ngIf="showModalEliminarExito" (click)="cerrarModalEliminarExito()">
+    <div class="modal-exito-container" (click)="$event.stopPropagation()">
+      <div class="modal-exito-content">
+        <!-- Ícono de éxito -->
+        <div class="modal-exito-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        
+        <!-- Mensaje -->
+        <h2 class="modal-exito-title">¡Empleado Eliminado!</h2>
+        <p class="modal-exito-message">{{ mensajeEliminacion }}</p>
+        
+        <!-- Botón -->
+        <button class="btn-exito-aceptar" (click)="cerrarModalEliminarExito()">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Eliminar Error -->
+  <div class="modal-overlay" *ngIf="showModalEliminarError" (click)="cerrarModalEliminarError()">
+    <div class="modal-error-container" (click)="$event.stopPropagation()">
+      <div class="modal-error-content">
+        <!-- Ícono de error -->
+        <div class="modal-error-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        
+        <!-- Mensaje -->
+        <h2 class="modal-error-title">Error al Eliminar</h2>
+        <p class="modal-error-message">{{ mensajeEliminacion }}</p>
+        
+        <!-- Botón -->
+        <button class="btn-error-aceptar" (click)="cerrarModalEliminarError()">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Actualizar Éxito -->
+  <div class="modal-overlay" *ngIf="showModalActualizarExito" (click)="cerrarModalActualizarExito()">
+    <div class="modal-exito-container" (click)="$event.stopPropagation()">
+      <div class="modal-exito-content">
+        <!-- Ícono de éxito -->
+        <div class="modal-exito-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        
+        <!-- Mensaje -->
+        <h2 class="modal-exito-title">¡Empleado Actualizado!</h2>
+        <p class="modal-exito-message">{{ mensajeActualizacion }}</p>
+        
+        <!-- Botón -->
+        <button class="btn-exito-aceptar" (click)="cerrarModalActualizarExito()">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Actualizar Error -->
+  <div class="modal-overlay" *ngIf="showModalActualizarError" (click)="cerrarModalActualizarError()">
+    <div class="modal-error-container" (click)="$event.stopPropagation()">
+      <div class="modal-error-content">
+        <!-- Ícono de error -->
+        <div class="modal-error-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        
+        <!-- Mensaje -->
+        <h2 class="modal-error-title">Error al Actualizar</h2>
+        <p class="modal-error-message">{{ mensajeActualizacion }}</p>
+        
+        <!-- Botón -->
+        <button class="btn-error-aceptar" (click)="cerrarModalActualizarError()">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
